@@ -33,7 +33,19 @@ Het programma van de lijnvolger robot: [line_follower_analoog/line_follower_anal
 | ki | 0 | integrerende factor |
 | kd | 6 | differentiërende factor |
 | drempel | 500 | vanaf deze genormaliseerde waarde ziet een sensor de lijn |
+| instelpunt | 0 | gewenste positie van de lijn: -7 links, 0 midden, +7 rechts |
 | cyclus | 5000 µs | vaste regelcyclus, niet instelbaar |
+
+## bestanden
+
+| bestand | inhoud |
+|---------|--------|
+| `line_follower_analoog.ino` | de regeling, de sensoren, de motoren en de webserver |
+| `webpage.h` | de webpagina (HTML, CSS en JavaScript), apart gehouden zodat PlatformIO de sketch goed kan verwerken |
+| `secrets.example.h` | sjabloon voor het wifi-wachtwoord |
+| `secrets.h` | het eigen wifi-wachtwoord. Staat in `.gitignore` en komt niet in de publieke code |
+
+Voor het eerste gebruik: kopieer `secrets.example.h` naar `secrets.h` en vul het wachtwoord in (minimaal 8 tekens). Het wachtwoord van de ontwikkelversie in `secrets.h` is `linefollower`.
 
 ## uploaden
 

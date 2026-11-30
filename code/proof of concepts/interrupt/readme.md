@@ -3,6 +3,8 @@ minimale hard- en software die de correcte werking van een start/stop drukknop a
 
 ## schema
 
+[schema.svg](schema.svg) toont de aansluitingen. Ze zijn gelijk aan de finale robot.
+
 | onderdeel | aansluiting |
 |-----------|-------------|
 | drukknop | één kant op D4, andere kant op GND (interne pull-up aan) |
@@ -12,7 +14,7 @@ De drukknop is monostabiel: hij geeft alleen bij indrukken een signaal.
 
 ## minimale code
 
-[Interrupt_startstop.ino](Interrupt_startstop.ino)
+[Interrupt_startstop/Interrupt_startstop.ino](Interrupt_startstop/Interrupt_startstop.ino)
 
 De interrupt wordt geactiveerd op de dalende flank (indrukken). De interrupt-routine zet alleen een vlag. Het wisselen tussen start en stop gebeurt in `loop()`, met 200 ms debounce.
 
@@ -20,7 +22,7 @@ De interrupt wordt geactiveerd op de dalende flank (indrukken). De interrupt-rou
 
 1. Sluit de drukknop aan tussen D4 en GND.
 2. Sluit de LED aan op D10 (eventueel met een weerstand).
-3. Open `Interrupt_startstop.ino` in de Arduino IDE en kies het bord **Arduino Nano ESP32**.
+3. Open `Interrupt_startstop/Interrupt_startstop.ino` in de Arduino IDE en kies het bord **Arduino Nano ESP32**.
 4. Upload het programma en open de seriële monitor op 115200 baud.
 5. Druk één keer op de knop: de monitor toont `START` en de LED gaat aan.
 6. Druk nog eens: de monitor toont `STOP` en de LED gaat uit.

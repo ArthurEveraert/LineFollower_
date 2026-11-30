@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="596" viewBox="0 0 800 596" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="800" height="596" fill="#fff"/>
+<text x="40" y="40" font-size="18" font-weight="bold">Interrupt proof of concept: start/stop-knop op D4</text>
+<text x="40" y="60" font-size="12" fill="#555">Zelfde pinnen als de finale robot. Netnamen aan elkaar gelijk = verbonden.</text>
+<rect x="300" y="130" width="260" height="220" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="430" y="122" text-anchor="middle" font-size="14" font-weight="bold">U1 Arduino Nano ESP32</text>
+<line x1="300" y1="240" x2="260" y2="240" stroke="#222" stroke-width="1.5"/>
+<text x="306" y="244" font-size="11" text-anchor="start">GND</text>
+<text x="256" y="244" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">GND</text>
+<line x1="560" y1="203.33333333333331" x2="600" y2="203.33333333333331" stroke="#222" stroke-width="1.5"/>
+<text x="554" y="207.33333333333331" font-size="11" text-anchor="end">D4</text>
+<text x="604" y="207.33333333333331" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">BTN</text>
+<line x1="560" y1="276.66666666666663" x2="600" y2="276.66666666666663" stroke="#222" stroke-width="1.5"/>
+<text x="554" y="280.66666666666663" font-size="11" text-anchor="end">D10</text>
+<text x="604" y="280.66666666666663" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">RUN_LED</text>
+<rect x="40" y="170" width="150" height="40" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="115" y="162" text-anchor="middle" font-size="14" font-weight="bold">SW2 start/stop (monostabiel)</text>
+<line x1="40" y1="190" x2="0" y2="190" stroke="#222" stroke-width="1.5"/>
+<text x="46" y="194" font-size="11" text-anchor="start">1</text>
+<text x="-4" y="194" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">BTN</text>
+<line x1="190" y1="190" x2="230" y2="190" stroke="#222" stroke-width="1.5"/>
+<text x="184" y="194" font-size="11" text-anchor="end">2</text>
+<text x="234" y="194" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<rect x="40" y="260" width="120" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="100" y="252" text-anchor="middle" font-size="14" font-weight="bold">R1 220 Ω</text>
+<line x1="40" y1="275" x2="0" y2="275" stroke="#222" stroke-width="1.5"/>
+<text x="46" y="279" font-size="11" text-anchor="start">1</text>
+<text x="-4" y="279" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">RUN_LED</text>
+<line x1="160" y1="275" x2="200" y2="275" stroke="#222" stroke-width="1.5"/>
+<text x="154" y="279" font-size="11" text-anchor="end">2</text>
+<text x="204" y="279" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">LED_RUN</text>
+<rect x="200" y="400" width="110" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="255" y="392" text-anchor="middle" font-size="14" font-weight="bold">D1 LED rijdt</text>
+<line x1="200" y1="415" x2="160" y2="415" stroke="#222" stroke-width="1.5"/>
+<text x="206" y="419" font-size="11" text-anchor="start">A</text>
+<text x="156" y="419" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">LED_RUN</text>
+<line x1="310" y1="415" x2="350" y2="415" stroke="#222" stroke-width="1.5"/>
+<text x="304" y="419" font-size="11" text-anchor="end">K</text>
+<text x="354" y="419" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<text x="40" y="480" font-size="18" font-weight="bold">Netlijst</text>
+<text x="40" y="502" font-size="12"><tspan font-weight="bold">BTN</tspan>: U1.D4, SW2.1</text>
+<text x="40" y="518" font-size="12"><tspan font-weight="bold">GND</tspan>: U1.GND, SW2.2, D1.K</text>
+<text x="40" y="534" font-size="12"><tspan font-weight="bold">LED_RUN</tspan>: R1.2, D1.A</text>
+<text x="40" y="550" font-size="12"><tspan font-weight="bold">RUN_LED</tspan>: U1.D10, R1.1</text>
+</svg>

@@ -11,7 +11,7 @@ bestel alle componenten uit de [bill of materials](../bill%20of%20materials/read
 Voordat je alles samenbouwt, test je de motoren met de proof of concept van de [H-brug](../code/proof%20of%20concepts/hbridge/readme.md). Als beide motoren in beide richtingen draaien, ga je verder.
 
 ### stap 3: bouw de printplaat
-Bouw de elektronica op volgens de [technische tekeningen](../technische%20tekeningen/elektronisch/readme.md) (EasyEDA-bestand "plan B"). Het schema bevat in elk geval de DRV8833-module en de 18650-batterijhouders. De Arduino Nano ESP32, de sensoren en de zekeringhouder staan volgens de BOM ook op de robot, maar niet in het schema. Sluit ze aan volgens de pinnen in de [finaal readme](../code/finaal/readme.md) en de [gebruiksaanwijzing](../gebruiksaanwijzing/readme.md).
+Bouw de elektronica op volgens het [bedradingsschema](../technische%20tekeningen/elektronisch/schema.svg) (netlijst in de [technische tekeningen](../technische%20tekeningen/elektronisch/readme.md)). Het schema bevat de batterijen, de zekering, de aan/uit-schakelaar, de DRV8833, de motoren, de Arduino Nano ESP32, de sensormodule, de startknop en de twee LED's. Sluit alles aan volgens de netnamen in het schema. De pinnen komen overeen met de [finaal readme](../code/finaal/readme.md) en de [gebruiksaanwijzing](../gebruiksaanwijzing/readme.md).
 
 Controleer de aansluitingen met een multimeter voordat je de batterijen plaatst.
 
@@ -32,10 +32,11 @@ Bevestig de twee N20-motoren aan het chassis en sluit ze aan op de H-brug. Contr
 3. Kies het bord **Arduino Nano ESP32**.
 
 ### stap 7: upload het programma
-1. Open [line_follower_analoog.ino](../code/finaal/line_follower_analoog/line_follower_analoog.ino) in de Arduino IDE.
-2. Verbind de Arduino met de laptop via USB.
-3. Klik op Upload.
-4. Open de seriële monitor op 115200 baud. Je ziet de sensorwaarden en het WiFi-adres.
+1. Kopieer in de map [line_follower_analoog](../code/finaal/line_follower_analoog/) het bestand `secrets.example.h` naar `secrets.h` en vul je eigen wifi-wachtwoord in (minimaal 8 tekens). Dat bestand komt niet in de publieke code.
+2. Open [line_follower_analoog.ino](../code/finaal/line_follower_analoog/line_follower_analoog.ino) in de Arduino IDE.
+3. Verbind de Arduino met de laptop via USB.
+4. Klik op Upload.
+5. Open de seriële monitor op 115200 baud. Je ziet de sensorwaarden en het WiFi-adres.
 
 Meer details staan in de [finaal readme](../code/finaal/readme.md).
 

@@ -1,42 +1,50 @@
-# Sensoren proof of concept
+# Sensoren met webinterface (Arduino Nano ESP32)
 
-minimale hard- en software die aantoont dat minimaal 6 sensoren onafhankelijk van elkaar kunnen uitgelezen worden (geen calibratie, normalisatie of interpolatie). Hierbij moet een zo groot mogelijk bereik van de AD converter benut worden (indien van toepassing)
+Proof of concept: de acht analoge IR-sensoren van de finale lijnvolger uitlezen op de **Arduino Nano ESP32** en de waarden tonen op een webpagina die de robot zelf aanbiedt. Geen kalibratie en geen motoren: alleen de ruwe waarden.
+
+Dit is de sensortest voor het [finale programma](../../finaal/readme.md) (acht sensoren, WiFi-webpagina, regeling).
 
 ## schema
 
-Deze proof of concept gebruikt een **ESP32 DevKitV1** (zie [datasheet](../../../datasheets/ESP32-NodeMCU.pdf)) en 6 QTR-8A-sensoren. Het finale programma gebruikt de Arduino Nano ESP32 met 8 sensoren, zie [finaal](../../finaal/readme.md).
+[schema.svg](schema.svg) toont de aansluitingen. Ze zijn dezelfde als in het finale programma:
 
-| functie | ESP32-pin |
-|---------|-----------|
-| sensor 1 | GPIO 36 |
-| sensor 2 | GPIO 39 |
-| sensor 3 | GPIO 34 |
-| sensor 4 | GPIO 35 |
-| sensor 5 | GPIO 32 |
-| sensor 6 | GPIO 33 |
-| IR-LEDs (aan/uit) | GPIO 23 (HIGH = aan) |
+| functie | pin |
+|---------|-----|
+| sensoren 1 t/m 8 | A0, A1, A2, A3, A4, A5, A6, A7 |
+| IR-LED van de sensorprint (EN) | D2 (HIGH = aan) |
+| voeding sensormodule | 3V3 van de Nano ESP32 |
 
-De sensoren gebruiken alleen ADC1-pinnen. ADC2 is niet bruikbaar als WiFi aan staat.
+De sensoren gebruiken 11 dB-attenuatie (meetbereik ongeveer 0 tot 3,1 V). De motoren en de drukknop zijn niet nodig voor deze test.
 
 ## minimale code
 
-[Robot_Project_Sensor_6Sensoren.ino](Robot_Project_Sensor_6Sensoren.ino)
+[sensor_web/sensor_web.ino](sensor_web/sensor_web.ino)
 
-Het programma zet de IR-LEDs aan, stelt op elke pin de 11 dB-attenuatie in (meetbereik ongeveer 0 tot 3,1 V) en print elke 2,5 seconden de ruwe waarden van de zes sensoren (0 tot 4095).
+Het programma:
+- start een WiFi-access-point met dezelfde naam en wachtwoord als de lijnvolger: `LineFollower` / `linefollower`
+- leest de acht sensoren elke 50 ms uit, als gemiddelde van vier metingen
+- toont op `http://192.168.4.1` een balk per sensor met de ruwe waarde (0 tot 4095)
+- geeft de waarden ook als JSON op `http://192.168.4.1/data`, zodat je ze in een eigen programma kunt gebruiken
+- print elke 500 ms de acht waarden naar de Serial Monitor (115200 baud)
 
 ## stappenplan
 
-1. Sluit de zes sensoren aan op de pinnen hierboven en de voeding op 3,3 V of 5 V volgens de sensorprint.
-2. Sluit de ESP32 DevKitV1 aan op de laptop via USB.
-3. Open `Robot_Project_Sensor_6Sensoren.ino` in de Arduino IDE en kies het bord **ESP32 Dev Module**.
-4. Upload het programma en open de seriële monitor op 115200 baud.
-5. Houd een wit vlak voor de sensoren en noteer de waarden.
-6. Houd een zwart vlak voor de sensoren en noteer de waarden. Het verschil tussen wit en zwart moet duidelijk zichtbaar zijn.
-7. Als één sensor geen verandering geeft, controleer dan de aansluiting en de pin in de code.
+1. Sluit de acht sensoren aan op A0 t/m A7, de IR-LED-pin op D2, en de voeding op 3V3 en GND (zie het schema).
+2. Open `sensor_web/sensor_web.ino` in de Arduino IDE en kies het bord **Arduino Nano ESP32**.
+3. Upload het programma.
+4. Verbind de laptop of telefoon met het WiFi-netwerk **LineFollower** (wachtwoord `linefollower`).
+5. Open `http://192.168.4.1`. Er staan acht balken.
+6. Houd een wit vlak voor de sensoren. Noteer de waarden.
+7. Houd een zwarte lijn voor de sensoren. De balken van de sensoren boven de lijn moeten duidelijk veranderen.
+8. Geeft een sensor geen verandering, controleer dan de aansluiting op de pin.
 
 ## aandachtspunten
 
-- Gebruik alleen de ADC1-pinnen (32 t/m 39) voor de sensoren. Die werken ook met WiFi of Bluetooth aan.
-- Een QTR-8A heeft een analoge uitgang van 0 tot ongeveer 3,1 V. Met 11 dB-attenuatie gebruik je dat bereik optimaal.
-- Dit programma kalibreert niet. Het toont enkel de ruwe waarden, zodat je ziet of de sensoren werken.
-- De bill of materials bevat 8 IR-modules, maar deze test gebruikt er 6. Dat is de testopstelling, niet het finale ontwerp.
+- Het programma kalibreert niet. Het toont alleen de ruwe waarden, zodat je ziet of de sensoren werken.
+- Het verschil tussen wit en zwart is de belangrijkste controle. Is dat klein, dan moet je de afstand tot het vlak of de voedingsspanning van de sensoren controleren.
+- De webpagina werkt alleen als je verbonden bent met het netwerk van de robot. Een gewone internetverbinding op de laptop is niet nodig.
+- De 3V3-voeding moet de sensoren kunnen leveren. Meet de spanning op de 3V3-pin onder belasting voordat je verder gaat.
+
+## status
+
+Het programma is op de Arduino Nano ESP32 geüpload en compileert zonder fouten. Het verschil tussen wit en zwart is nog niet getest.

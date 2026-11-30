@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="828" viewBox="0 0 1000 828" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1000" height="828" fill="#fff"/>
+<text x="40" y="40" font-size="18" font-weight="bold">Sensor proof of concept: 8 IR-lijnsensoren op Nano ESP32</text>
+<text x="40" y="60" font-size="12" fill="#555">Zelfde pinnen als de finale robot. Netnamen aan elkaar gelijk = verbonden.</text>
+<rect x="80" y="130" width="160" height="320" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="160" y="122" text-anchor="middle" font-size="14" font-weight="bold">SM1 8x IR lijnsensor</text>
+<line x1="80" y1="156.66666666666666" x2="40" y2="156.66666666666666" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="160.66666666666666" font-size="11" text-anchor="start">VCC</text>
+<text x="36" y="160.66666666666666" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">3V3</text>
+<line x1="80" y1="183.33333333333334" x2="40" y2="183.33333333333334" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="187.33333333333334" font-size="11" text-anchor="start">GND</text>
+<text x="36" y="187.33333333333334" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">GND</text>
+<line x1="80" y1="210" x2="40" y2="210" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="214" font-size="11" text-anchor="start">EN</text>
+<text x="36" y="214" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">IR_EN</text>
+<line x1="80" y1="236.66666666666669" x2="40" y2="236.66666666666669" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="240.66666666666669" font-size="11" text-anchor="start">OUT1</text>
+<text x="36" y="240.66666666666669" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S1</text>
+<line x1="80" y1="263.33333333333337" x2="40" y2="263.33333333333337" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="267.33333333333337" font-size="11" text-anchor="start">OUT2</text>
+<text x="36" y="267.33333333333337" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S2</text>
+<line x1="80" y1="290" x2="40" y2="290" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="294" font-size="11" text-anchor="start">OUT3</text>
+<text x="36" y="294" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S3</text>
+<line x1="80" y1="316.66666666666663" x2="40" y2="316.66666666666663" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="320.66666666666663" font-size="11" text-anchor="start">OUT4</text>
+<text x="36" y="320.66666666666663" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S4</text>
+<line x1="80" y1="343.33333333333337" x2="40" y2="343.33333333333337" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="347.33333333333337" font-size="11" text-anchor="start">OUT5</text>
+<text x="36" y="347.33333333333337" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S5</text>
+<line x1="80" y1="370" x2="40" y2="370" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="374" font-size="11" text-anchor="start">OUT6</text>
+<text x="36" y="374" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S6</text>
+<line x1="80" y1="396.6666666666667" x2="40" y2="396.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="400.6666666666667" font-size="11" text-anchor="start">OUT7</text>
+<text x="36" y="400.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S7</text>
+<line x1="80" y1="423.3333333333333" x2="40" y2="423.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="427.3333333333333" font-size="11" text-anchor="start">OUT8</text>
+<text x="36" y="427.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S8</text>
+<rect x="520" y="130" width="300" height="420" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="670" y="122" text-anchor="middle" font-size="14" font-weight="bold">U1 Arduino Nano ESP32</text>
+<line x1="520" y1="176.66666666666666" x2="480" y2="176.66666666666666" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="180.66666666666666" font-size="11" text-anchor="start">A0</text>
+<text x="476" y="180.66666666666666" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S1</text>
+<line x1="520" y1="223.33333333333331" x2="480" y2="223.33333333333331" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="227.33333333333331" font-size="11" text-anchor="start">A1</text>
+<text x="476" y="227.33333333333331" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S2</text>
+<line x1="520" y1="270" x2="480" y2="270" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="274" font-size="11" text-anchor="start">A2</text>
+<text x="476" y="274" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S3</text>
+<line x1="520" y1="316.66666666666663" x2="480" y2="316.66666666666663" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="320.66666666666663" font-size="11" text-anchor="start">A3</text>
+<text x="476" y="320.66666666666663" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S4</text>
+<line x1="520" y1="363.33333333333337" x2="480" y2="363.33333333333337" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="367.33333333333337" font-size="11" text-anchor="start">A4</text>
+<text x="476" y="367.33333333333337" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S5</text>
+<line x1="520" y1="410" x2="480" y2="410" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="414" font-size="11" text-anchor="start">A5</text>
+<text x="476" y="414" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S6</text>
+<line x1="520" y1="456.6666666666667" x2="480" y2="456.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="460.6666666666667" font-size="11" text-anchor="start">A6</text>
+<text x="476" y="460.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S7</text>
+<line x1="520" y1="503.3333333333333" x2="480" y2="503.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="526" y="507.3333333333333" font-size="11" text-anchor="start">A7</text>
+<text x="476" y="507.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S8</text>
+<line x1="820" y1="235" x2="860" y2="235" stroke="#222" stroke-width="1.5"/>
+<text x="814" y="239" font-size="11" text-anchor="end">3V3</text>
+<text x="864" y="239" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">3V3</text>
+<line x1="820" y1="340" x2="860" y2="340" stroke="#222" stroke-width="1.5"/>
+<text x="814" y="344" font-size="11" text-anchor="end">GND</text>
+<text x="864" y="344" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<line x1="820" y1="445" x2="860" y2="445" stroke="#222" stroke-width="1.5"/>
+<text x="814" y="449" font-size="11" text-anchor="end">D2</text>
+<text x="864" y="449" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">IR_EN</text>
+<text x="40" y="600" font-size="18" font-weight="bold">Netlijst</text>
+<text x="40" y="622" font-size="12"><tspan font-weight="bold">3V3</tspan>: SM1.VCC, U1.3V3</text>
+<text x="40" y="638" font-size="12"><tspan font-weight="bold">GND</tspan>: SM1.GND, U1.GND</text>
+<text x="40" y="654" font-size="12"><tspan font-weight="bold">IR_EN</tspan>: SM1.EN, U1.D2</text>
+<text x="40" y="670" font-size="12"><tspan font-weight="bold">S1</tspan>: SM1.OUT1, U1.A0</text>
+<text x="40" y="686" font-size="12"><tspan font-weight="bold">S2</tspan>: SM1.OUT2, U1.A1</text>
+<text x="40" y="702" font-size="12"><tspan font-weight="bold">S3</tspan>: SM1.OUT3, U1.A2</text>
+<text x="40" y="718" font-size="12"><tspan font-weight="bold">S4</tspan>: SM1.OUT4, U1.A3</text>
+<text x="40" y="734" font-size="12"><tspan font-weight="bold">S5</tspan>: SM1.OUT5, U1.A4</text>
+<text x="40" y="750" font-size="12"><tspan font-weight="bold">S6</tspan>: SM1.OUT6, U1.A5</text>
+<text x="40" y="766" font-size="12"><tspan font-weight="bold">S7</tspan>: SM1.OUT7, U1.A6</text>
+<text x="40" y="782" font-size="12"><tspan font-weight="bold">S8</tspan>: SM1.OUT8, U1.A7</text>
+</svg>

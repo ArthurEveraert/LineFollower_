@@ -1,115 +1,290 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 800" width="1100" height="800" font-family="Arial, Helvetica, sans-serif">
-  <rect width="1100" height="800" fill="#ffffff"/>
-  <text x="40" y="45" font-size="22" font-weight="bold" fill="#000">Elektrisch schema LineFollower (bedradingsoverzicht)</text>
-  <text x="40" y="68" font-size="13" fill="#444">Pinnen volgens code/finaal/line_follower_analoog. Gestippeld = nog te bevestigen.</text>
-
-  <!-- Batterij -->
-  <g stroke="#000" stroke-width="2" fill="none">
-    <rect x="40" y="120" width="180" height="90"/>
-  </g>
-  <text x="130" y="145" font-size="14" text-anchor="middle" font-weight="bold">Batterij 2× 18650</text>
-  <text x="130" y="165" font-size="12" text-anchor="middle">in serie, 2S</text>
-  <text x="130" y="183" font-size="12" text-anchor="middle">7,4 V nominaal</text>
-  <text x="222" y="158" font-size="11" fill="#c00">+</text>
-
-  <!-- Zekering -->
-  <rect x="300" y="135" width="120" height="60" fill="none" stroke="#000" stroke-width="2"/>
-  <text x="360" y="162" font-size="13" text-anchor="middle">Zekering</text>
-  <text x="360" y="180" font-size="12" text-anchor="middle">0,5 A (5x20 mm)</text>
-  <line x1="220" y1="165" x2="300" y2="165" stroke="#000" stroke-width="2"/>
-
-  <!-- DRV8833 -->
-  <rect x="520" y="80" width="240" height="300" fill="#f7f7f7" stroke="#000" stroke-width="2"/>
-  <text x="640" y="104" font-size="15" text-anchor="middle" font-weight="bold">DRV8833 H-brug</text>
-  <text x="530" y="125" font-size="12">VM</text>
-  <text x="530" y="155" font-size="12">GND</text>
-  <text x="720" y="145" font-size="12" text-anchor="end">AOUT1</text>
-  <text x="720" y="175" font-size="12" text-anchor="end">AOUT2</text>
-  <text x="720" y="255" font-size="12" text-anchor="end">BOUT1</text>
-  <text x="720" y="285" font-size="12" text-anchor="end">BOUT2</text>
-  <text x="560" y="352" font-size="12" text-anchor="middle">AIN1</text>
-  <text x="600" y="352" font-size="12" text-anchor="middle">AIN2</text>
-  <text x="640" y="352" font-size="12" text-anchor="middle">BIN1</text>
-  <text x="680" y="352" font-size="12" text-anchor="middle">BIN2</text>
-  <!-- VM van batterij via zekering -->
-  <polyline points="420,165 470,165 470,120 520,120" fill="none" stroke="#c00" stroke-width="2"/>
-
-  <!-- Motoren -->
-  <circle cx="900" cy="130" r="45" fill="none" stroke="#000" stroke-width="2"/>
-  <text x="900" y="135" font-size="14" text-anchor="middle">M links</text>
-  <circle cx="900" cy="290" r="45" fill="none" stroke="#000" stroke-width="2"/>
-  <text x="900" y="295" font-size="14" text-anchor="middle">M rechts</text>
-  <line x1="760" y1="145" x2="855" y2="130" stroke="#000" stroke-width="2"/>
-  <line x1="760" y1="175" x2="855" y2="150" stroke="#000" stroke-width="2"/>
-  <line x1="760" y1="255" x2="855" y2="270" stroke="#000" stroke-width="2"/>
-  <line x1="760" y1="285" x2="855" y2="290" stroke="#000" stroke-width="2"/>
-
-  <!-- Arduino Nano ESP32 -->
-  <rect x="520" y="460" width="240" height="300" fill="#f7f7f7" stroke="#000" stroke-width="2"/>
-  <text x="640" y="484" font-size="15" text-anchor="middle" font-weight="bold" dy="-6">Arduino Nano ESP32</text>
-  <!-- bovenkant: motorpinnen -->
-  <text x="560" y="478" font-size="12" text-anchor="middle">D3</text>
-  <text x="600" y="478" font-size="12" text-anchor="middle">D5</text>
-  <text x="640" y="478" font-size="12" text-anchor="middle">D6</text>
-  <text x="680" y="478" font-size="12" text-anchor="middle">D9</text>
-  <!-- linkerkant: sensorpinnen -->
-  <text x="530" y="494" font-size="12">A0</text>
-  <text x="530" y="526" font-size="12">A1</text>
-  <text x="530" y="558" font-size="12">A2</text>
-  <text x="530" y="590" font-size="12">A3</text>
-  <text x="530" y="622" font-size="12">A4</text>
-  <text x="530" y="654" font-size="12">A5</text>
-  <text x="530" y="686" font-size="12">A6</text>
-  <text x="530" y="718" font-size="12">A7</text>
-  <!-- rechterkant -->
-  <text x="750" y="494" font-size="12" text-anchor="end">D2</text>
-  <text x="750" y="534" font-size="12" text-anchor="end">D4</text>
-  <text x="750" y="574" font-size="12" text-anchor="end">D10</text>
-
-  <!-- Motorverbindingen: Nano -> DRV8833 -->
-  <line x1="560" y1="380" x2="560" y2="460" stroke="#000" stroke-width="2"/>
-  <line x1="600" y1="380" x2="600" y2="460" stroke="#000" stroke-width="2"/>
-  <line x1="640" y1="380" x2="640" y2="460" stroke="#000" stroke-width="2"/>
-  <line x1="680" y1="380" x2="680" y2="460" stroke="#000" stroke-width="2"/>
-  <text x="566" y="420" font-size="11" fill="#444">links</text>
-  <text x="646" y="420" font-size="11" fill="#444">rechts</text>
-
-  <!-- Sensoren -->
-  <rect x="40" y="460" width="260" height="300" fill="#f7f7f7" stroke="#000" stroke-width="2"/>
-  <text x="170" y="484" font-size="15" text-anchor="middle" font-weight="bold">8× IR-lijnsensor</text>
-  <text x="50" y="496" font-size="12">Sensor 1 (links)</text>
-  <text x="50" y="526" font-size="12">Sensor 2</text>
-  <text x="50" y="558" font-size="12">Sensor 3</text>
-  <text x="50" y="590" font-size="12">Sensor 4</text>
-  <text x="50" y="622" font-size="12">Sensor 5</text>
-  <text x="50" y="654" font-size="12">Sensor 6</text>
-  <text x="50" y="686" font-size="12">Sensor 7</text>
-  <text x="50" y="718" font-size="12">Sensor 8 (rechts)</text>
-  <line x1="300" y1="490" x2="520" y2="490" stroke="#000" stroke-width="2"/>
-  <line x1="300" y1="522" x2="520" y2="522" stroke="#000" stroke-width="2"/>
-  <line x1="300" y1="554" x2="520" y2="554" stroke="#000" stroke-width="2"/>
-  <line x1="300" y1="586" x2="520" y2="586" stroke="#000" stroke-width="2"/>
-  <line x1="300" y1="618" x2="520" y2="618" stroke="#000" stroke-width="2"/>
-  <line x1="300" y1="650" x2="520" y2="650" stroke="#000" stroke-width="2"/>
-  <line x1="300" y1="682" x2="520" y2="682" stroke="#000" stroke-width="2"/>
-  <line x1="300" y1="714" x2="520" y2="714" stroke="#000" stroke-width="2"/>
-
-  <!-- IR-LED, knop, indicator -->
-  <rect x="880" y="472" width="200" height="36" fill="none" stroke="#000" stroke-width="2"/>
-  <text x="980" y="495" font-size="12" text-anchor="middle">IR-LEDs sensorprint (HIGH = aan)</text>
-  <line x1="760" y1="490" x2="880" y2="490" stroke="#000" stroke-width="2"/>
-  <rect x="880" y="512" width="200" height="36" fill="none" stroke="#000" stroke-width="2"/>
-  <text x="980" y="535" font-size="12" text-anchor="middle">Drukknop start/stop (naar GND)</text>
-  <line x1="760" y1="530" x2="880" y2="530" stroke="#000" stroke-width="2"/>
-  <rect x="880" y="552" width="200" height="36" fill="none" stroke="#000" stroke-width="2"/>
-  <text x="980" y="575" font-size="12" text-anchor="middle">LED "rijdt" (+ weerstand)</text>
-  <line x1="760" y1="570" x2="880" y2="570" stroke="#000" stroke-width="2"/>
-
-  <!-- Nog te bevestigen -->
-  <rect x="40" y="300" width="400" height="120" fill="none" stroke="#c00" stroke-width="2" stroke-dasharray="6,4"/>
-  <text x="240" y="325" font-size="14" text-anchor="middle" font-weight="bold" fill="#c00">Nog te bevestigen</text>
-  <text x="52" y="350" font-size="12" fill="#c00">Voeding Nano ESP32 (VIN of 5 V): de BOM heeft geen spanningsregelaar.</text>
-  <text x="52" y="372" font-size="12" fill="#c00">Logica-voeding DRV8833 (VCC) en nSLEEP: afhankelijk van de module.</text>
-  <text x="52" y="394" font-size="12" fill="#c00">Voeding van de IR-sensoren en de sensorprint.</text>
-  <text x="52" y="412" font-size="12" fill="#c00">GND: alle GND-punten verbinden met de batterij-min.</text>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1526" viewBox="0 0 1400 1526" font-family="Arial, Helvetica, sans-serif">
+<rect x="0" y="0" width="1400" height="1526" fill="#fff"/>
+<text x="40" y="80" font-size="12">Voeding: batterij, zekering, schakelaar, condensatoren (VM, VINT, VCP)</text>
+<rect x="80" y="130" width="120" height="110" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="140" y="122" text-anchor="middle" font-size="14" font-weight="bold">BT1 2× 18650 (2S)</text>
+<line x1="80" y1="185" x2="40" y2="185" stroke="#222" stroke-width="1.5"/>
+<text x="86" y="189" font-size="11" text-anchor="start">-</text>
+<text x="36" y="189" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">GND</text>
+<line x1="200" y1="185" x2="240" y2="185" stroke="#222" stroke-width="1.5"/>
+<text x="194" y="189" font-size="11" text-anchor="end">+</text>
+<text x="244" y="189" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">BAT+</text>
+<rect x="280" y="120" width="110" height="40" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="335" y="112" text-anchor="middle" font-size="14" font-weight="bold">F1 zekering 0,5 A</text>
+<line x1="280" y1="140" x2="240" y2="140" stroke="#222" stroke-width="1.5"/>
+<text x="286" y="144" font-size="11" text-anchor="start">1</text>
+<text x="236" y="144" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">BAT+</text>
+<line x1="390" y1="140" x2="430" y2="140" stroke="#222" stroke-width="1.5"/>
+<text x="384" y="144" font-size="11" text-anchor="end">2</text>
+<text x="434" y="144" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">F1_UIT</text>
+<rect x="470" y="120" width="110" height="40" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="525" y="112" text-anchor="middle" font-size="14" font-weight="bold">SW1 aan/uit</text>
+<line x1="470" y1="140" x2="430" y2="140" stroke="#222" stroke-width="1.5"/>
+<text x="476" y="144" font-size="11" text-anchor="start">1</text>
+<text x="426" y="144" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">F1_UIT</text>
+<line x1="580" y1="140" x2="620" y2="140" stroke="#222" stroke-width="1.5"/>
+<text x="574" y="144" font-size="11" text-anchor="end">2</text>
+<text x="624" y="144" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">VBAT</text>
+<rect x="740" y="130" width="110" height="50" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="795" y="122" text-anchor="middle" font-size="14" font-weight="bold">C1 100 µF (min. 10 µF)</text>
+<line x1="740" y1="155" x2="700" y2="155" stroke="#222" stroke-width="1.5"/>
+<text x="746" y="159" font-size="11" text-anchor="start">+</text>
+<text x="696" y="159" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">VBAT</text>
+<line x1="850" y1="155" x2="890" y2="155" stroke="#222" stroke-width="1.5"/>
+<text x="844" y="159" font-size="11" text-anchor="end">-</text>
+<text x="894" y="159" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<rect x="380" y="250" width="300" height="480" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="530" y="242" text-anchor="middle" font-size="14" font-weight="bold">U1 Arduino Nano ESP32</text>
+<line x1="380" y1="303.3333333333333" x2="340" y2="303.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="307.3333333333333" font-size="11" text-anchor="start">A0</text>
+<text x="336" y="307.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S1</text>
+<line x1="380" y1="356.6666666666667" x2="340" y2="356.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="360.6666666666667" font-size="11" text-anchor="start">A1</text>
+<text x="336" y="360.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S2</text>
+<line x1="380" y1="410" x2="340" y2="410" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="414" font-size="11" text-anchor="start">A2</text>
+<text x="336" y="414" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S3</text>
+<line x1="380" y1="463.33333333333337" x2="340" y2="463.33333333333337" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="467.33333333333337" font-size="11" text-anchor="start">A3</text>
+<text x="336" y="467.33333333333337" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S4</text>
+<line x1="380" y1="516.6666666666667" x2="340" y2="516.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="520.6666666666667" font-size="11" text-anchor="start">A4</text>
+<text x="336" y="520.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S5</text>
+<line x1="380" y1="570" x2="340" y2="570" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="574" font-size="11" text-anchor="start">A5</text>
+<text x="336" y="574" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S6</text>
+<line x1="380" y1="623.3333333333333" x2="340" y2="623.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="627.3333333333333" font-size="11" text-anchor="start">A6</text>
+<text x="336" y="627.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S7</text>
+<line x1="380" y1="676.6666666666667" x2="340" y2="676.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="386" y="680.6666666666667" font-size="11" text-anchor="start">A7</text>
+<text x="336" y="680.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S8</text>
+<line x1="680" y1="293.6363636363636" x2="720" y2="293.6363636363636" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="297.6363636363636" font-size="11" text-anchor="end">VIN</text>
+<text x="724" y="297.6363636363636" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">VBAT</text>
+<line x1="680" y1="337.27272727272725" x2="720" y2="337.27272727272725" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="341.27272727272725" font-size="11" text-anchor="end">3V3</text>
+<text x="724" y="341.27272727272725" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">3V3</text>
+<line x1="680" y1="380.9090909090909" x2="720" y2="380.9090909090909" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="384.9090909090909" font-size="11" text-anchor="end">GND</text>
+<text x="724" y="384.9090909090909" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<line x1="680" y1="424.5454545454545" x2="720" y2="424.5454545454545" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="428.5454545454545" font-size="11" text-anchor="end">D2</text>
+<text x="724" y="428.5454545454545" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">IR_EN</text>
+<line x1="680" y1="468.1818181818182" x2="720" y2="468.1818181818182" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="472.1818181818182" font-size="11" text-anchor="end">D3</text>
+<text x="724" y="472.1818181818182" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">IN_L1</text>
+<line x1="680" y1="511.8181818181818" x2="720" y2="511.8181818181818" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="515.8181818181818" font-size="11" text-anchor="end">D4</text>
+<text x="724" y="515.8181818181818" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">BTN</text>
+<line x1="680" y1="555.4545454545455" x2="720" y2="555.4545454545455" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="559.4545454545455" font-size="11" text-anchor="end">D5</text>
+<text x="724" y="559.4545454545455" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">IN_L2</text>
+<line x1="680" y1="599.090909090909" x2="720" y2="599.090909090909" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="603.090909090909" font-size="11" text-anchor="end">D6</text>
+<text x="724" y="603.090909090909" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">IN_R1</text>
+<line x1="680" y1="642.7272727272727" x2="720" y2="642.7272727272727" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="646.7272727272727" font-size="11" text-anchor="end">D9</text>
+<text x="724" y="646.7272727272727" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">IN_R2</text>
+<line x1="680" y1="686.3636363636364" x2="720" y2="686.3636363636364" stroke="#222" stroke-width="1.5"/>
+<text x="674" y="690.3636363636364" font-size="11" text-anchor="end">D10</text>
+<text x="724" y="690.3636363636364" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">RUN_LED</text>
+<rect x="880" y="240" width="170" height="340" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="965" y="232" text-anchor="middle" font-size="14" font-weight="bold">U2 DRV8833</text>
+<line x1="880" y1="268.3333333333333" x2="840" y2="268.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="272.3333333333333" font-size="11" text-anchor="start">VM</text>
+<text x="836" y="272.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">VBAT</text>
+<line x1="880" y1="296.6666666666667" x2="840" y2="296.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="300.6666666666667" font-size="11" text-anchor="start">GND</text>
+<text x="836" y="300.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">GND</text>
+<line x1="880" y1="325" x2="840" y2="325" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="329" font-size="11" text-anchor="start">nSLEEP</text>
+<text x="836" y="329" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">3V3</text>
+<line x1="880" y1="353.3333333333333" x2="840" y2="353.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="357.3333333333333" font-size="11" text-anchor="start">AIN1</text>
+<text x="836" y="357.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">IN_L1</text>
+<line x1="880" y1="381.66666666666663" x2="840" y2="381.66666666666663" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="385.66666666666663" font-size="11" text-anchor="start">AIN2</text>
+<text x="836" y="385.66666666666663" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">IN_L2</text>
+<line x1="880" y1="410" x2="840" y2="410" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="414" font-size="11" text-anchor="start">BIN1</text>
+<text x="836" y="414" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">IN_R1</text>
+<line x1="880" y1="438.33333333333337" x2="840" y2="438.33333333333337" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="442.33333333333337" font-size="11" text-anchor="start">BIN2</text>
+<text x="836" y="442.33333333333337" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">IN_R2</text>
+<line x1="880" y1="466.66666666666663" x2="840" y2="466.66666666666663" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="470.66666666666663" font-size="11" text-anchor="start">AISEN</text>
+<text x="836" y="470.66666666666663" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">GND</text>
+<line x1="880" y1="495" x2="840" y2="495" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="499" font-size="11" text-anchor="start">BISEN</text>
+<text x="836" y="499" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">GND</text>
+<line x1="880" y1="523.3333333333333" x2="840" y2="523.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="527.3333333333333" font-size="11" text-anchor="start">VINT</text>
+<text x="836" y="527.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">VINT</text>
+<line x1="880" y1="551.6666666666667" x2="840" y2="551.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="886" y="555.6666666666667" font-size="11" text-anchor="start">VCP</text>
+<text x="836" y="555.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">VCP</text>
+<line x1="1050" y1="296.6666666666667" x2="1090" y2="296.6666666666667" stroke="#222" stroke-width="1.5"/>
+<text x="1044" y="300.6666666666667" font-size="11" text-anchor="end">AOUT1</text>
+<text x="1094" y="300.6666666666667" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">M_L_A</text>
+<line x1="1050" y1="353.3333333333333" x2="1090" y2="353.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="1044" y="357.3333333333333" font-size="11" text-anchor="end">AOUT2</text>
+<text x="1094" y="357.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">M_L_B</text>
+<line x1="1050" y1="410" x2="1090" y2="410" stroke="#222" stroke-width="1.5"/>
+<text x="1044" y="414" font-size="11" text-anchor="end">BOUT1</text>
+<text x="1094" y="414" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">M_R_A</text>
+<line x1="1050" y1="466.66666666666663" x2="1090" y2="466.66666666666663" stroke="#222" stroke-width="1.5"/>
+<text x="1044" y="470.66666666666663" font-size="11" text-anchor="end">BOUT2</text>
+<text x="1094" y="470.66666666666663" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">M_R_B</text>
+<line x1="1050" y1="523.3333333333333" x2="1090" y2="523.3333333333333" stroke="#222" stroke-width="1.5"/>
+<text x="1044" y="527.3333333333333" font-size="11" text-anchor="end">nFAULT</text>
+<text x="1094" y="527.3333333333333" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">NFAULT</text>
+<rect x="1190" y="280" width="60" height="60" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1220" y="272" text-anchor="middle" font-size="14" font-weight="bold">M1 motor links</text>
+<line x1="1190" y1="310" x2="1150" y2="310" stroke="#222" stroke-width="1.5"/>
+<text x="1196" y="314" font-size="11" text-anchor="start">A</text>
+<text x="1146" y="314" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">M_L_A</text>
+<line x1="1250" y1="310" x2="1290" y2="310" stroke="#222" stroke-width="1.5"/>
+<text x="1244" y="314" font-size="11" text-anchor="end">B</text>
+<text x="1294" y="314" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">M_L_B</text>
+<rect x="1190" y="420" width="60" height="60" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1220" y="412" text-anchor="middle" font-size="14" font-weight="bold">M2 motor rechts</text>
+<line x1="1190" y1="450" x2="1150" y2="450" stroke="#222" stroke-width="1.5"/>
+<text x="1196" y="454" font-size="11" text-anchor="start">A</text>
+<text x="1146" y="454" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">M_R_A</text>
+<line x1="1250" y1="450" x2="1290" y2="450" stroke="#222" stroke-width="1.5"/>
+<text x="1244" y="454" font-size="11" text-anchor="end">B</text>
+<text x="1294" y="454" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">M_R_B</text>
+<rect x="1080" y="610" width="100" height="50" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1130" y="602" text-anchor="middle" font-size="14" font-weight="bold">C2 2,2 µF (VINT)</text>
+<line x1="1080" y1="635" x2="1040" y2="635" stroke="#222" stroke-width="1.5"/>
+<text x="1086" y="639" font-size="11" text-anchor="start">1</text>
+<text x="1036" y="639" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">VINT</text>
+<line x1="1180" y1="635" x2="1220" y2="635" stroke="#222" stroke-width="1.5"/>
+<text x="1174" y="639" font-size="11" text-anchor="end">2</text>
+<text x="1224" y="639" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<rect x="1080" y="690" width="100" height="50" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1130" y="682" text-anchor="middle" font-size="14" font-weight="bold">C3 0,01 µF (VCP)</text>
+<line x1="1080" y1="715" x2="1040" y2="715" stroke="#222" stroke-width="1.5"/>
+<text x="1086" y="719" font-size="11" text-anchor="start">1</text>
+<text x="1036" y="719" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">VCP</text>
+<line x1="1180" y1="715" x2="1220" y2="715" stroke="#222" stroke-width="1.5"/>
+<text x="1174" y="719" font-size="11" text-anchor="end">2</text>
+<text x="1224" y="719" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">VBAT</text>
+<rect x="1080" y="770" width="100" height="40" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1130" y="762" text-anchor="middle" font-size="14" font-weight="bold">R3 10 kΩ (nFAULT)</text>
+<line x1="1080" y1="790" x2="1040" y2="790" stroke="#222" stroke-width="1.5"/>
+<text x="1086" y="794" font-size="11" text-anchor="start">1</text>
+<text x="1036" y="794" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">NFAULT</text>
+<line x1="1180" y1="790" x2="1220" y2="790" stroke="#222" stroke-width="1.5"/>
+<text x="1174" y="794" font-size="11" text-anchor="end">2</text>
+<text x="1224" y="794" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">3V3</text>
+<rect x="160" y="380" width="150" height="330" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="235" y="372" text-anchor="middle" font-size="14" font-weight="bold">SM1 8x IR lijnsensor</text>
+<line x1="160" y1="407.5" x2="120" y2="407.5" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="411.5" font-size="11" text-anchor="start">VCC</text>
+<text x="116" y="411.5" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">3V3</text>
+<line x1="160" y1="435" x2="120" y2="435" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="439" font-size="11" text-anchor="start">GND</text>
+<text x="116" y="439" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">GND</text>
+<line x1="160" y1="462.5" x2="120" y2="462.5" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="466.5" font-size="11" text-anchor="start">EN</text>
+<text x="116" y="466.5" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">IR_EN</text>
+<line x1="160" y1="490" x2="120" y2="490" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="494" font-size="11" text-anchor="start">OUT1</text>
+<text x="116" y="494" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S1</text>
+<line x1="160" y1="517.5" x2="120" y2="517.5" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="521.5" font-size="11" text-anchor="start">OUT2</text>
+<text x="116" y="521.5" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S2</text>
+<line x1="160" y1="545" x2="120" y2="545" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="549" font-size="11" text-anchor="start">OUT3</text>
+<text x="116" y="549" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S3</text>
+<line x1="160" y1="572.5" x2="120" y2="572.5" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="576.5" font-size="11" text-anchor="start">OUT4</text>
+<text x="116" y="576.5" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S4</text>
+<line x1="160" y1="600" x2="120" y2="600" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="604" font-size="11" text-anchor="start">OUT5</text>
+<text x="116" y="604" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S5</text>
+<line x1="160" y1="627.5" x2="120" y2="627.5" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="631.5" font-size="11" text-anchor="start">OUT6</text>
+<text x="116" y="631.5" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S6</text>
+<line x1="160" y1="655" x2="120" y2="655" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="659" font-size="11" text-anchor="start">OUT7</text>
+<text x="116" y="659" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S7</text>
+<line x1="160" y1="682.5" x2="120" y2="682.5" stroke="#222" stroke-width="1.5"/>
+<text x="166" y="686.5" font-size="11" text-anchor="start">OUT8</text>
+<text x="116" y="686.5" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">S8</text>
+<rect x="200" y="760" width="130" height="40" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="265" y="752" text-anchor="middle" font-size="14" font-weight="bold">SW2 start/stop (monostabiel)</text>
+<line x1="200" y1="780" x2="160" y2="780" stroke="#222" stroke-width="1.5"/>
+<text x="206" y="784" font-size="11" text-anchor="start">1</text>
+<text x="156" y="784" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">BTN</text>
+<line x1="330" y1="780" x2="370" y2="780" stroke="#222" stroke-width="1.5"/>
+<text x="324" y="784" font-size="11" text-anchor="end">2</text>
+<text x="374" y="784" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<rect x="780" y="880" width="80" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="820" y="872" text-anchor="middle" font-size="14" font-weight="bold">R1 220 Ω</text>
+<line x1="780" y1="895" x2="740" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="786" y="899" font-size="11" text-anchor="start">1</text>
+<text x="736" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">RUN_LED</text>
+<line x1="860" y1="895" x2="900" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="854" y="899" font-size="11" text-anchor="end">2</text>
+<text x="904" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">LED_RUN</text>
+<rect x="920" y="880" width="90" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="965" y="872" text-anchor="middle" font-size="14" font-weight="bold">D1 LED rijdt</text>
+<line x1="920" y1="895" x2="880" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="926" y="899" font-size="11" text-anchor="start">A</text>
+<text x="876" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">LED_RUN</text>
+<line x1="1010" y1="895" x2="1050" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="1004" y="899" font-size="11" text-anchor="end">K</text>
+<text x="1054" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<rect x="420" y="880" width="80" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="460" y="872" text-anchor="middle" font-size="14" font-weight="bold">R2 1 kΩ</text>
+<line x1="420" y1="895" x2="380" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="426" y="899" font-size="11" text-anchor="start">1</text>
+<text x="376" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">3V3</text>
+<line x1="500" y1="895" x2="540" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="494" y="899" font-size="11" text-anchor="end">2</text>
+<text x="544" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">LED_PWR</text>
+<rect x="560" y="880" width="90" height="30" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="605" y="872" text-anchor="middle" font-size="14" font-weight="bold">D2 LED power</text>
+<line x1="560" y1="895" x2="520" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="566" y="899" font-size="11" text-anchor="start">A</text>
+<text x="516" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="end">LED_PWR</text>
+<line x1="650" y1="895" x2="690" y2="895" stroke="#222" stroke-width="1.5"/>
+<text x="644" y="899" font-size="11" text-anchor="end">K</text>
+<text x="694" y="899" font-size="12" font-weight="bold" fill="#0b4d47" text-anchor="start">GND</text>
+<text x="40" y="40" font-size="18" font-weight="bold">Bedradingsschema finale robot</text>
+<text x="40" y="60" font-size="12">Zelfde pinnen als de finale robot. Netnamen aan elkaar gelijk = verbonden.</text>
+<text x="40" y="1010" font-size="18" font-weight="bold">Netlijst</text>
+<text x="40" y="1032" font-size="12"><tspan font-weight="bold">3V3</tspan>: U1.3V3, U2.nSLEEP, R3.2, SM1.VCC, R2.1</text>
+<text x="40" y="1048" font-size="12"><tspan font-weight="bold">BAT+</tspan>: BT1.+, F1.1</text>
+<text x="40" y="1064" font-size="12"><tspan font-weight="bold">BTN</tspan>: U1.D4, SW2.1</text>
+<text x="40" y="1080" font-size="12"><tspan font-weight="bold">F1_UIT</tspan>: F1.2, SW1.1</text>
+<text x="40" y="1096" font-size="12"><tspan font-weight="bold">GND</tspan>: BT1.-, C1.-, U1.GND, U2.GND, U2.AISEN, U2.BISEN, C2.2, SM1.GND, SW2.2, D1.K, D2.K</text>
+<text x="40" y="1112" font-size="12"><tspan font-weight="bold">IN_L1</tspan>: U1.D3, U2.AIN1</text>
+<text x="40" y="1128" font-size="12"><tspan font-weight="bold">IN_L2</tspan>: U1.D5, U2.AIN2</text>
+<text x="40" y="1144" font-size="12"><tspan font-weight="bold">IN_R1</tspan>: U1.D6, U2.BIN1</text>
+<text x="40" y="1160" font-size="12"><tspan font-weight="bold">IN_R2</tspan>: U1.D9, U2.BIN2</text>
+<text x="40" y="1176" font-size="12"><tspan font-weight="bold">IR_EN</tspan>: U1.D2, SM1.EN</text>
+<text x="40" y="1192" font-size="12"><tspan font-weight="bold">LED_PWR</tspan>: R2.2, D2.A</text>
+<text x="40" y="1208" font-size="12"><tspan font-weight="bold">LED_RUN</tspan>: R1.2, D1.A</text>
+<text x="40" y="1224" font-size="12"><tspan font-weight="bold">M_L_A</tspan>: U2.AOUT1, M1.A</text>
+<text x="40" y="1240" font-size="12"><tspan font-weight="bold">M_L_B</tspan>: U2.AOUT2, M1.B</text>
+<text x="40" y="1256" font-size="12"><tspan font-weight="bold">M_R_A</tspan>: U2.BOUT1, M2.A</text>
+<text x="40" y="1272" font-size="12"><tspan font-weight="bold">M_R_B</tspan>: U2.BOUT2, M2.B</text>
+<text x="40" y="1288" font-size="12"><tspan font-weight="bold">NFAULT</tspan>: U2.nFAULT, R3.1</text>
+<text x="40" y="1304" font-size="12"><tspan font-weight="bold">RUN_LED</tspan>: U1.D10, R1.1</text>
+<text x="40" y="1320" font-size="12"><tspan font-weight="bold">S1</tspan>: U1.A0, SM1.OUT1</text>
+<text x="40" y="1336" font-size="12"><tspan font-weight="bold">S2</tspan>: U1.A1, SM1.OUT2</text>
+<text x="40" y="1352" font-size="12"><tspan font-weight="bold">S3</tspan>: U1.A2, SM1.OUT3</text>
+<text x="40" y="1368" font-size="12"><tspan font-weight="bold">S4</tspan>: U1.A3, SM1.OUT4</text>
+<text x="40" y="1384" font-size="12"><tspan font-weight="bold">S5</tspan>: U1.A4, SM1.OUT5</text>
+<text x="40" y="1400" font-size="12"><tspan font-weight="bold">S6</tspan>: U1.A5, SM1.OUT6</text>
+<text x="40" y="1416" font-size="12"><tspan font-weight="bold">S7</tspan>: U1.A6, SM1.OUT7</text>
+<text x="40" y="1432" font-size="12"><tspan font-weight="bold">S8</tspan>: U1.A7, SM1.OUT8</text>
+<text x="40" y="1448" font-size="12"><tspan font-weight="bold">VBAT</tspan>: SW1.2, C1.+, U1.VIN, U2.VM, C3.2</text>
+<text x="40" y="1464" font-size="12"><tspan font-weight="bold">VCP</tspan>: U2.VCP, C3.1</text>
+<text x="40" y="1480" font-size="12"><tspan font-weight="bold">VINT</tspan>: U2.VINT, C2.1</text>
 </svg>

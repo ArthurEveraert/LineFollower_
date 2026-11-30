@@ -15,7 +15,7 @@ Bibliotheken: `WiFi` en `WebServer`, meegeleverd met het ESP32-boardpakket.
 
 ### minimale code
 
-[Wireless_ping.ino](Wireless_ping.ino)
+[Wireless_ping/Wireless_ping.ino](Wireless_ping/Wireless_ping.ino)
 
 De webpagina stuurt een verzoek naar `/ping`. De Arduino antwoordt met `pong <teller>` en telt het aantal verzoeken. Hetzelfde patroon gebruikt het finale programma voor de knoppen Start en Stop, en voor het ophalen van de status.
 
@@ -27,7 +27,7 @@ De webpagina stuurt een verzoek naar `/ping`. De Arduino antwoordt met `pong <te
 
 ### gebruiksaanwijzing
 
-1. Upload `Wireless_ping.ino` naar de Arduino Nano ESP32.
+1. Upload `Wireless_ping/Wireless_ping.ino` naar de Arduino Nano ESP32.
 2. Open de seriële monitor op 115200 baud en lees het adres af.
 3. Verbind je laptop of smartphone met WiFi `LineFollower`.
 4. Open `http://192.168.4.1` in de browser.

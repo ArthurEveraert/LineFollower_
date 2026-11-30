@@ -4,22 +4,55 @@
 // Sensor:   8 analoge IR-sensoren op A0..A7
 // Board in Arduino IDE: "Arduino Nano ESP32"
 //
+// Bestanden in deze map:
+//   secrets.h  - wifi-wachtwoord (niet in git; kopieer secrets.example.h)
+//   webpage.h  - de webpagina
+//
 // Bediening:
 //  - Drukknop op D4 (tussen D4 en GND): start/stop
-//  - Webpagina: verbind met WiFi "LineFollower" (wachtwoord "linefollower"),
-//    open http://192.168.4.1
+//  - Webpagina: verbind met WiFi "LineFollower" (wachtwoord uit secrets.h),
+//    open http://192.168.4.1. Spatiebalk in de pagina = start/stop.
 //  - Kalibratie (robot stil):
-//      stap 1: alle sensoren boven wit papier, klik "Kalibreer wit"
-//      stap 2: alle sensoren boven de zwarte lijn, klik "Kalibreer zwart"
+//      stap 1: alle sensoren boven wit papier, klik "Stap 1: wit"
+//      stap 2: alle sensoren boven de zwarte lijn, klik "Stap 2: zwart"
 //  - Instellingen worden in het flash-geheugen (NVS) opgeslagen.
 
 #include <WiFi.h>
 #include <WebServer.h>
 #include <Preferences.h>
+#include "secrets.h"
+#include "webpage.h"
+
+// ---------- Voorwaartse declaraties ----------
+// Nodig omdat de Arduino-voorverwerking de functies in volgorde leest.
+bool setRunning(bool r);
+bool allCalibrated();
+bool sensorOk(uint8_t i);
+String calibrationMessage();
+void stopMotors();
+void setMotor(uint8_t in1, uint8_t in2, int speed);
+void calibrate(bool black);
+void readSensors();
+void saveParams();
+void saveCalibration();
+void loadParams();
+void printCalibrationSerial();
+void printSensorsSerial();
+int normalise(int rawValue, uint8_t i);
+void runControlCycle();
+void handleRoot();
+void handleSet();
+void handleValues();
+void handleReset();
+void handleStatus();
+void handleStart();
+void handleStop();
+void handleCalib();
+String jsonArray(const int* v);
 
 // ---------- WiFi ----------
 const char* AP_SSID = "LineFollower";
-const char* AP_PASS = "linefollower";   // minimaal 8 tekens
+const char* AP_PASS = WIFI_AP_PASS;   // wachtwoord staat in secrets.h
 WebServer server(80);
 Preferences prefs;
 
@@ -43,6 +76,7 @@ const unsigned long BUTTON_DEBOUNCE_MS = 200;
 const int CAL_SAMPLES = 16;                   // metingen per sensor bij kalibratie
 const bool CHECK_SPAN = false;                // true = controleer of wit en zwart ver genoeg uit elkaar liggen
 const int MIN_SPAN = 300;                     // minimaal verschil (ruw) tussen wit en zwart per sensor (alleen bij CHECK_SPAN = true)
+const bool INVERT_MOTORS = true;              // true = beide motoren draaien omgekeerd bedraad: draairichting omdraaien
 const bool SERIAL_DEBUG = true;               // true = waarden per sensor naar de Serial Monitor
 const unsigned long SERIAL_INTERVAL_MS = 500; // hoe vaak de waarden worden afgedrukt
 
@@ -59,8 +93,10 @@ struct Params {
   int   threshold;   // gevoeligheid: vanaf deze genormaliseerde waarde (0..1000) ziet een sensor de lijn
   int   wOff;        // bijstelling van de witreferentie na kalibratie (ruwe eenheden)
   int   bOff;        // bijstelling van de zwartreferentie na kalibratie (ruwe eenheden)
+  float sp;          // instelpunt: gewenste positie van de lijn (-7 links .. 0 midden .. +7 rechts)
 };
-Params P = {150, 230, 12.0, 0.0, 6.0, 500, 0, 0};
+const Params DEFAULTS = {150, 230, 12.0, 0.0, 6.0, 500, 0, 0, 0.0};
+Params P = DEFAULTS;
 
 // ---------- Kalibratie ----------
 uint16_t whiteRaw[8] = {0, 0, 0, 0, 0, 0, 0, 0};
@@ -71,9 +107,12 @@ bool blackDone = false;   // stap 2 gedaan?
 volatile bool running = false;
 volatile bool buttonFlag = false;   // gezet door de interrupt, verwerkt in loop()
 unsigned long lastButtonMs = 0;
-float lastError = 0;
+float lastPos = 0;          // gemeten positie van de lijn (zonder instelpunt)
+float lastError = 0;        // fout = positie - instelpunt
 float integral = 0;
 float lastCorrection = 0;
+int   lastLeft = 0;         // laatste snelheid linker motor (-255..255)
+int   lastRight = 0;        // laatste snelheid rechter motor (-255..255)
 int   raw[8] = {0, 0, 0, 0, 0, 0, 0, 0};   // ruwe analoge waarde (0..4095)
 int   norm[8] = {0, 0, 0, 0, 0, 0, 0, 0};  // genormaliseerd: 0 = wit, 1000 = zwart
 uint8_t lastBits = 0;                       // sensoren boven de drempel
@@ -91,6 +130,7 @@ void loadParams() {
   P.threshold = prefs.getInt("thr", P.threshold);
   P.wOff      = prefs.getInt("woff", 0);
   P.bOff      = prefs.getInt("boff", 0);
+  P.sp        = prefs.getFloat("sp", 0.0);
   whiteDone   = prefs.getBool("wdone", false);
   blackDone   = prefs.getBool("bdone", false);
   for (uint8_t i = 0; i < 8; i++) {
@@ -113,6 +153,7 @@ void saveParams() {
   prefs.putInt("thr", P.threshold);
   prefs.putInt("woff", P.wOff);
   prefs.putInt("boff", P.bOff);
+  prefs.putFloat("sp", P.sp);
   prefs.end();
 }
 
@@ -132,6 +173,7 @@ void saveCalibration() {
 
 // ---------- Motoren ----------
 void setMotor(uint8_t in1, uint8_t in2, int speed) {
+  if (INVERT_MOTORS) speed = -speed;   // draairichting omdraaien als de motoren omgekeerd zijn bedraad
   speed = constrain(speed, -P.maxSpeed, P.maxSpeed);
   if (speed >= 0) {
     analogWrite(in1, speed);
@@ -145,6 +187,8 @@ void setMotor(uint8_t in1, uint8_t in2, int speed) {
 void stopMotors() {
   setMotor(LEFT_IN1, LEFT_IN2, 0);
   setMotor(RIGHT_IN1, RIGHT_IN2, 0);
+  lastLeft = 0;
+  lastRight = 0;
 }
 
 // Start of stop de robot. Geeft false terug als starten niet mag (kalibratie niet in orde).
@@ -271,147 +315,13 @@ void calibrate(bool black) {
   printCalibrationSerial();
 }
 
-// ---------- Webpagina ----------
-const char PAGE[] PROGMEM = R"rawliteral(
-<!DOCTYPE html>
-<html lang="nl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Line follower</title>
-<style>
-  body { font-family: sans-serif; margin: 16px; background: #f4f4f4; color: #222; }
-  h1 { font-size: 22px; margin: 0 0 12px; }
-  h2 { font-size: 18px; margin: 0 0 8px; }
-  .card { background: #fff; border-radius: 10px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 3px rgba(0,0,0,.1); }
-  label { display: flex; justify-content: space-between; font-size: 16px; margin-top: 10px; }
-  input[type=range] { width: 100%; }
-  .buttons { display: flex; gap: 10px; }
-  button { flex: 1; font-size: 16px; padding: 12px; border: 0; border-radius: 8px; color: #fff; background: #345; }
-  #start { background: #2a9d4b; }
-  #stop { background: #c0392b; }
-  .small { font-size: 14px; color: #555; }
-  #calmsg { font-size: 15px; font-weight: bold; }
-  #calmsg.ok { color: #2a9d4b; }
-  #calmsg.warn { color: #c0392b; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 6px 4px; border-bottom: 1px solid #ddd; text-align: left; vertical-align: middle; }
-  tr.bad td { color: #c0392b; }
-  .bar { display: inline-block; width: 60px; height: 10px; background: #ddd; border-radius: 5px; vertical-align: middle; margin-right: 6px; }
-  .bar > div { height: 10px; background: #345; border-radius: 5px; }
-  .lijn { font-weight: bold; color: #2a9d4b; }
-</style>
-</head>
-<body>
-<h1>Line follower</h1>
-
-<div class="card">
-  <div class="buttons">
-    <button id="start" onclick="cmd('start')">Start</button>
-    <button id="stop" onclick="cmd('stop')">Stop</button>
-  </div>
-  <p class="small" id="state">status: -</p>
-</div>
-
-<div class="card">
-  <h2>Kalibratie</h2>
-  <div class="buttons">
-    <button onclick="calib('white')">Stap 1: kalibreer wit</button>
-    <button onclick="calib('black')">Stap 2: kalibreer zwart</button>
-  </div>
-  <p id="calmsg">-</p>
-</div>
-
-<div class="card">
-  <h2>Sensoren</h2>
-  <table>
-    <thead>
-      <tr><th>Sensor</th><th>Wit</th><th>Zwart</th><th>Nu (ruw)</th><th>Waarde 0..1000</th><th>Status</th></tr>
-    </thead>
-    <tbody id="rows"></tbody>
-  </table>
-  <p class="small">Op lijn (1 = boven drempel): <span id="sensors">--------</span></p>
-  <p class="small">fout: <span id="err">-</span> &nbsp; correctie: <span id="corr">-</span></p>
-</div>
-
-<div class="card">
-  <h2>Instellingen</h2>
-  <label>Basissnelheid <span id="v_base"></span></label>
-  <input type="range" min="0" max="255" step="1" id="base" oninput="show('base')" onchange="send('base')">
-  <label>Maximale snelheid <span id="v_max"></span></label>
-  <input type="range" min="0" max="255" step="1" id="max" oninput="show('max')" onchange="send('max')">
-  <label>Gevoeligheid lijn (drempel) <span id="v_thr"></span></label>
-  <input type="range" min="0" max="1000" step="10" id="thr" oninput="show('thr')" onchange="send('thr')">
-  <p class="small">Hoger = minder gevoelig. Een sensor telt als lijn vanaf deze waarde.</p>
-  <p class="small"><b>Marge na kalibratie</b>: verschuift de referenties die bij de kalibratie zijn opgeslagen.</p>
-  <label>Witreferentie <span id="v_woff"></span></label>
-  <input type="range" min="-800" max="800" step="10" id="woff" oninput="show('woff')" onchange="send('woff')">
-  <label>Zwartreferentie <span id="v_boff"></span></label>
-  <input type="range" min="-800" max="800" step="10" id="boff" oninput="show('boff')" onchange="send('boff')">
-  <p class="small">Witreferentie omhoog: wit blijft zekerder 0. Zwartreferentie omlaag: de lijn wordt makkelijker herkend.</p>
-  <label>KP (sturen) <span id="v_kp"></span></label>
-  <input type="range" min="0" max="40" step="0.5" id="kp" oninput="show('kp')" onchange="send('kp')">
-  <label>KI (integraal) <span id="v_ki"></span></label>
-  <input type="range" min="0" max="1" step="0.01" id="ki" oninput="show('ki')" onchange="send('ki')">
-  <label>KD (demping) <span id="v_kd"></span></label>
-  <input type="range" min="0" max="30" step="0.5" id="kd" oninput="show('kd')" onchange="send('kd')">
-</div>
-
-<script>
-const keys = ['base', 'max', 'thr', 'woff', 'boff', 'kp', 'ki', 'kd'];
-function show(k) { document.getElementById('v_' + k).textContent = document.getElementById(k).value; }
-function send(k) { fetch('/set?' + k + '=' + document.getElementById(k).value); }
-function cmd(c) {
-  fetch('/' + c).then(r => r.text().then(t => { if (!r.ok) alert(t); }));
-}
-function calib(side) {
-  fetch('/calib?side=' + side).then(r => r.text().then(t => alert(t)));
-}
-function fmt(v) { return v < 0 ? '-' : v; }
-
-// Eerste keer: instellingen uit de robot ophalen
-fetch('/values').then(r => r.json()).then(v => {
-  keys.forEach(k => { document.getElementById(k).value = v[k]; show(k); });
-});
-
-// Elke 300 ms de status verversen
-setInterval(() => {
-  fetch('/status').then(r => r.json()).then(s => {
-    document.getElementById('state').textContent = 'status: ' + (s.running ? 'rijdt' : 'gestopt');
-
-    const msg = document.getElementById('calmsg');
-    msg.textContent = s.calMsg;
-    msg.className = s.calOk ? 'ok' : 'warn';
-
-    let rows = '';
-    for (let i = 0; i < 8; i++) {
-      const status = !s.ok[i] ? 'kalibratie fout' : (s.line[i] ? '<span class="lijn">LIJN</span>' : 'geen lijn');
-      rows += '<tr class="' + (s.ok[i] ? '' : 'bad') + '">' +
-        '<td>' + (i + 1) + ' (A' + i + ')</td>' +
-        '<td>' + fmt(s.white[i]) + '</td>' +
-        '<td>' + fmt(s.black[i]) + '</td>' +
-        '<td>' + s.raw[i] + '</td>' +
-        '<td><span class="bar"><div style="width:' + (s.norm[i] / 10) + '%"></div></span>' + s.norm[i] + '</td>' +
-        '<td>' + status + '</td>' +
-        '</tr>';
-    }
-    document.getElementById('rows').innerHTML = rows;
-
-    document.getElementById('sensors').textContent = s.sensors;
-    document.getElementById('err').textContent = s.error.toFixed(2);
-    document.getElementById('corr').textContent = s.correction.toFixed(1);
-  }).catch(() => {});
-}, 300);
-</script>
-</body>
-</html>
-)rawliteral";
-
+// ---------- Webserver-handlers ----------
 void handleRoot() {
   server.send(200, "text/html", PAGE);
 }
 
 void handleSet() {
+  if (server.hasArg("sp"))   P.sp = constrain(server.arg("sp").toFloat(), -7.0, 7.0);
   if (server.hasArg("base")) P.base = constrain(server.arg("base").toInt(), 0, 255);
   if (server.hasArg("max"))  P.maxSpeed = constrain(server.arg("max").toInt(), 0, 255);
   if (server.hasArg("thr"))  P.threshold = constrain(server.arg("thr").toInt(), 0, 1000);
@@ -425,7 +335,8 @@ void handleSet() {
 }
 
 void handleValues() {
-  String json = "{\"base\":" + String(P.base) +
+  String json = "{\"sp\":" + String(P.sp, 1) +
+                ",\"base\":" + String(P.base) +
                 ",\"max\":" + String(P.maxSpeed) +
                 ",\"thr\":" + String(P.threshold) +
                 ",\"kp\":" + String(P.kp, 2) +
@@ -434,6 +345,16 @@ void handleValues() {
                 ",\"woff\":" + String(P.wOff) +
                 ",\"boff\":" + String(P.bOff) + "}";
   server.send(200, "application/json", json);
+}
+
+void handleReset() {
+  if (running) {
+    server.send(409, "text/plain", "Stop de robot eerst voordat je terugzet.");
+    return;
+  }
+  P = DEFAULTS;   // kalibratie (whiteRaw/blackRaw) blijft staan
+  saveParams();
+  server.send(200, "text/plain", "Instellingen teruggezet naar de standaardwaarden.");
 }
 
 String jsonArray(const int* v) {
@@ -457,8 +378,10 @@ void handleStatus() {
     line[i] = norm[i] > P.threshold ? 1 : 0;
   }
   sensors[8] = '\0';
+  bool seen = (millis() - lastSeenMs) < LOST_TIMEOUT_MS;
 
   String json = "{\"running\":" + String(running ? "true" : "false") +
+                ",\"seen\":" + String(seen ? "true" : "false") +
                 ",\"calOk\":" + String(allCalibrated() ? "true" : "false") +
                 ",\"calMsg\":\"" + calibrationMessage() + "\"" +
                 ",\"sensors\":\"" + String(sensors) + "\"" +
@@ -468,8 +391,14 @@ void handleStatus() {
                 ",\"black\":" + jsonArray(black) +
                 ",\"ok\":" + jsonArray(ok) +
                 ",\"line\":" + jsonArray(line) +
+                ",\"thr\":" + String(P.threshold) +
+                ",\"pos\":" + String(lastPos, 2) +
+                ",\"sp\":" + String(P.sp, 1) +
                 ",\"error\":" + String(lastError, 2) +
-                ",\"correction\":" + String(lastCorrection, 1) + "}";
+                ",\"integral\":" + String(integral, 1) +
+                ",\"correction\":" + String(lastCorrection, 1) +
+                ",\"left\":" + String(lastLeft) +
+                ",\"right\":" + String(lastRight) + "}";
   server.send(200, "application/json", json);
 }
 
@@ -511,7 +440,7 @@ void runControlCycle() {
   // 1. Sensoren uitlezen en normaliseren
   readSensors();
 
-  // 2. Afwijking van de lijn: gewogen gemiddelde van de sensoren boven de drempel
+  // 2. Positie van de lijn: gewogen gemiddelde van de sensoren boven de drempel
   long sumW = 0;   // som van (waarde * gewicht)
   long sumN = 0;   // som van waarden
   int count = 0;   // aantal sensoren boven de drempel
@@ -524,18 +453,17 @@ void runControlCycle() {
   }
 
   float prevError = lastError;
-  float error;
   if (count == 0) {
-    // Lijn kwijt: blijf sturen in de richting waar hij het laatst was
-    error = lastError;
+    // Lijn kwijt: blijf sturen op de laatst bekende positie
   } else {
-    // Gewogen positie. Alle sensoren op de lijn (kruising) geeft 0: rechtdoor
-    error = (float)sumW / (float)sumN;
+    // Gewogen positie. Alle sensoren op de lijn (kruising) geeft 0: midden
+    lastPos = (float)sumW / (float)sumN;
     lastSeenMs = millis();
   }
-  lastError = error;
 
-  // 3. PID-sturing
+  // 3. Fout ten opzichte van het instelpunt, dan PID-sturing
+  float error = lastPos - P.sp;
+  lastError = error;
   integral = constrain(integral + error, -200, 200);
   float derivative = error - prevError;
   float correction = P.kp * error + P.ki * integral + P.kd * derivative;
@@ -547,8 +475,10 @@ void runControlCycle() {
     stopMotors();
     integral = 0;
   } else {
-    setMotor(LEFT_IN1, LEFT_IN2, P.base + (int)correction);
-    setMotor(RIGHT_IN1, RIGHT_IN2, P.base - (int)correction);
+    lastLeft = constrain(P.base + (int)correction, -P.maxSpeed, P.maxSpeed);
+    lastRight = constrain(P.base - (int)correction, -P.maxSpeed, P.maxSpeed);
+    setMotor(LEFT_IN1, LEFT_IN2, lastLeft);
+    setMotor(RIGHT_IN1, RIGHT_IN2, lastRight);
   }
 }
 
@@ -598,6 +528,7 @@ void setup() {
   server.on("/start", handleStart);
   server.on("/stop", handleStop);
   server.on("/calib", handleCalib);
+  server.on("/reset", handleReset);
   server.begin();
 
   lastSeenMs = millis();
