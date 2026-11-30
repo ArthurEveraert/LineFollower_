@@ -3,7 +3,7 @@
 // Sensor: 8 analoge IR-sensoren op A0..A7 (sensor 1 links, sensor 8 rechts)
 //
 // Verbinding:
-//  - Verbind met WiFi "LineFollower" (wachtwoord "linefollower")
+//  - Verbind met WiFi "LineFollower" (wachtwoord "lijnvolger-2026")
 //  - Open http://192.168.4.1 in de browser
 //
 // Geen kalibratie en geen motoren: alleen de ruwe waarden (0..4095).
@@ -13,7 +13,7 @@
 
 // ---------- WiFi (zelfde access point als de finale lijnvolger) ----------
 const char* AP_SSID = "LineFollower";
-const char* AP_PASS = "linefollower";   // minimaal 8 tekens
+const char* AP_PASS = "lijnvolger-2026";   // minimaal 8 tekens
 WebServer server(80);
 
 // ---------- Pinnen ----------

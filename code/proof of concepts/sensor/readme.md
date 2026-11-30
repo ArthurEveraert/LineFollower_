@@ -21,7 +21,7 @@ De sensoren gebruiken 11 dB-attenuatie (meetbereik ongeveer 0 tot 3,1 V). De mot
 [sensor_web/sensor_web.ino](sensor_web/sensor_web.ino)
 
 Het programma:
-- start een WiFi-access-point met dezelfde naam en wachtwoord als de lijnvolger: `LineFollower` / `linefollower`
+- start een WiFi-access-point met dezelfde naam en wachtwoord als de lijnvolger: `LineFollower` / `lijnvolger-2026`
 - leest de acht sensoren elke 50 ms uit, als gemiddelde van vier metingen
 - toont op `http://192.168.4.1` een balk per sensor met de ruwe waarde (0 tot 4095)
 - geeft de waarden ook als JSON op `http://192.168.4.1/data`, zodat je ze in een eigen programma kunt gebruiken
@@ -32,7 +32,7 @@ Het programma:
 1. Sluit de acht sensoren aan op A0 t/m A7, de IR-LED-pin op D2, en de voeding op 3V3 en GND (zie het schema).
 2. Open `sensor_web/sensor_web.ino` in de Arduino IDE en kies het bord **Arduino Nano ESP32**.
 3. Upload het programma.
-4. Verbind de laptop of telefoon met het WiFi-netwerk **LineFollower** (wachtwoord `linefollower`).
+4. Verbind de laptop of telefoon met het WiFi-netwerk **LineFollower** (wachtwoord `lijnvolger-2026`).
 5. Open `http://192.168.4.1`. Er staan acht balken.
 6. Houd een wit vlak voor de sensoren. Noteer de waarden.
 7. Houd een zwarte lijn voor de sensoren. De balken van de sensoren boven de lijn moeten duidelijk veranderen.

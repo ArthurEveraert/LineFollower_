@@ -1,3 +1,4 @@
 # Lokale geheimen: niet in git
 code/finaal/line_follower_analoog/secrets.h
 .pio/
+code/basis/basis/secrets.h

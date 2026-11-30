@@ -1,13 +1,13 @@
 // Draadloze communicatie proof of concept: WiFi access point + webpagina
 // Board: Arduino Nano ESP32
-// Verbind je laptop of smartphone met WiFi "LineFollower" (wachtwoord "linefollower"),
+// Verbind je laptop of smartphone met WiFi "LineFollower" (wachtwoord "lijnvolger-2026"),
 // open daarna http://192.168.4.1 en druk op de knop.
 
 #include <WiFi.h>
 #include <WebServer.h>
 
 const char* AP_SSID = "LineFollower";
-const char* AP_PASS = "linefollower";   // minimaal 8 tekens
+const char* AP_PASS = "lijnvolger-2026";   // minimaal 8 tekens
 
 WebServer server(80);
 unsigned long pingCount = 0;

@@ -12,7 +12,7 @@ const uint8_t MOTOR_R_IN2 = D9;
 
 // ---------- Snelheid ----------
 const int MIN_SPEED = 50;     // onder deze waarde draaien de motoren vaak niet
-const int MAX_SPEED = 255;    // PWM-maximum
+const int MAX_SPEED = 180;    // PWM-maximum: 180/255 is ca. 6 V gemiddeld bij 8,4 V accuspanning (6 V-motoren)
 const int STEP = 5;           // stapgrootte van de snelheid
 const int DELAY_MS = 200;     // wachttijd tussen twee snelheidsstappen
 

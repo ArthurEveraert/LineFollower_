@@ -37,7 +37,7 @@ Condensator van 100 µF (minimaal 10 µF) tussen VM en GND. De Nano ESP32 wordt 
 
 Het programma:
 - zet de vier pinnen als output
-- laat motor links en daarna motor rechts elk vooruit en achteruit draaien, met de snelheid stapsgewijs van 50 tot 255 (en terug) in stappen van 5
+- laat motor links en daarna motor rechts elk vooruit en achteruit draaien, met de snelheid stapsgewijs van 50 tot 180 (en terug) in stappen van 5. Bij 8,4 V (volle accu) komt 180 overeen met ongeveer 6 V gemiddeld, de nominale spanning van de N20-motoren
 - zet de andere motor tijdens elke test op stop
 - logt de huidige stap via de seriële monitor (115200 baud)
 - stopt na één volledige test; reset het bord om opnieuw te testen

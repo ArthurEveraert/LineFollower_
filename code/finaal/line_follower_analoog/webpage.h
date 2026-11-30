@@ -119,6 +119,17 @@ const char PAGE[] PROGMEM = R"rawliteral(
     <button id="reset" onclick="resetDefaults()">Terug naar standaard</button>
   </div>
   <p class="small">De kalibratie blijft bewaard bij een reset.</p>
+
+  <h3>Motortest <span class="small">(robot moet stilstaan, 1,5 seconde)</span></h3>
+  <label>Testsnelheid <span id="v_ts"></span></label>
+  <input type="range" min="50" max="255" step="5" value="150" id="ts" oninput="show('ts')">
+  <div class="buttons">
+    <button onclick="motorTest('L','f')">Links vooruit</button>
+    <button onclick="motorTest('L','b')">Links achteruit</button>
+    <button onclick="motorTest('R','f')">Rechts vooruit</button>
+    <button onclick="motorTest('R','b')">Rechts achteruit</button>
+    <button onclick="motorTest('B','f')">Beide vooruit</button>
+  </div>
 </div>
 
 <script>
@@ -147,6 +158,10 @@ function toggle() {
 }
 function calib(side) {
   fetch('/calib?side=' + side).then(r => r.text().then(t => alert(t)));
+}
+function motorTest(m, d) {
+  const s = document.getElementById('ts').value;
+  fetch('/motortest?m=' + m + '&d=' + d + '&s=' + s).then(r => r.text().then(t => { if (!r.ok) alert(t); }));
 }
 function resetDefaults() {
   if (!confirm('Instellingen terugzetten naar de standaardwaarden?')) return;

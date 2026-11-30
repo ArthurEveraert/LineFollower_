@@ -7,7 +7,7 @@ minimale hard- en software waarmee aangetoond wordt dat er communicatie kan gebe
 |------------|--------|
 | modus | WiFi access point (de Arduino maakt zelf het netwerk) |
 | SSID | `LineFollower` |
-| wachtwoord | `linefollower` |
+| wachtwoord | `lijnvolger-2026` |
 | adres | `http://192.168.4.1` |
 | poort | 80 |
 

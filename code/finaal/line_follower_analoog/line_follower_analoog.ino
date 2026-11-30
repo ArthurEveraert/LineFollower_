@@ -1,7 +1,7 @@
 // Line follower robot, analoge sensoren
 // Board:    Arduino Nano ESP32 (ESP32-S3, logica 3,3 V)
 // Driver:   DRV8833 (2 motoren)
-// Sensor:   8 analoge IR-sensoren op A0..A7
+// Sensor:   8 analoge IR-sensoren op A7..A0 (sensor 1 links, sensor 8 rechts)
 // Board in Arduino IDE: "Arduino Nano ESP32"
 //
 // Bestanden in deze map:
@@ -48,6 +48,7 @@ void handleStatus();
 void handleStart();
 void handleStop();
 void handleCalib();
+void handleMotorTest();
 String jsonArray(const int* v);
 
 // ---------- WiFi ----------
@@ -58,7 +59,8 @@ Preferences prefs;
 
 // ---------- Pinnen ----------
 // Sensor 1 (links) t/m sensor 8 (rechts), kijkend vanaf achter de robot
-const uint8_t SENSOR_PINS[8] = {A0, A1, A2, A3, A4, A5, A6, A7};
+// Volgorde: sensor 1 (links) op A7 t/m sensor 8 (rechts) op A0. Omgekeerd bedraad ten opzichte van de eerste opzet.
+const uint8_t SENSOR_PINS[8] = {A7, A6, A5, A4, A3, A2, A1, A0};
 const uint8_t IR_LED_PIN = D2;      // LED-aan pin van de sensorprint (HIGH = aan; controleer bij jouw sensor)
 
 const uint8_t LEFT_IN1 = D3;        // DRV8833 IN1
@@ -74,9 +76,10 @@ const unsigned long CYCLE_US = 5000;          // vaste regelcyclus: 5 ms
 const unsigned long LOST_TIMEOUT_MS = 1500;   // stop als de lijn zo lang kwijt is
 const unsigned long BUTTON_DEBOUNCE_MS = 200;
 const int CAL_SAMPLES = 16;                   // metingen per sensor bij kalibratie
-const bool CHECK_SPAN = false;                // true = controleer of wit en zwart ver genoeg uit elkaar liggen
+const bool CHECK_SPAN = true;                 // true = controleer of wit en zwart ver genoeg uit elkaar liggen
 const int MIN_SPAN = 300;                     // minimaal verschil (ruw) tussen wit en zwart per sensor (alleen bij CHECK_SPAN = true)
-const bool INVERT_MOTORS = true;              // true = beide motoren draaien omgekeerd bedraad: draairichting omdraaien
+const bool INVERT_LEFT = true;               // true = linker motor draait omgekeerd: draairichting omdraaien
+const bool INVERT_RIGHT = false;             // true = rechter motor draait omgekeerd: draairichting omdraaien
 const bool SERIAL_DEBUG = true;               // true = waarden per sensor naar de Serial Monitor
 const unsigned long SERIAL_INTERVAL_MS = 500; // hoe vaak de waarden worden afgedrukt
 
@@ -105,6 +108,7 @@ bool whiteDone = false;   // stap 1 gedaan?
 bool blackDone = false;   // stap 2 gedaan?
 
 volatile bool running = false;
+unsigned long motorTestEndMs = 0;   // einde van de motortest (0 = geen test actief)
 volatile bool buttonFlag = false;   // gezet door de interrupt, verwerkt in loop()
 unsigned long lastButtonMs = 0;
 float lastPos = 0;          // gemeten positie van de lijn (zonder instelpunt)
@@ -173,7 +177,8 @@ void saveCalibration() {
 
 // ---------- Motoren ----------
 void setMotor(uint8_t in1, uint8_t in2, int speed) {
-  if (INVERT_MOTORS) speed = -speed;   // draairichting omdraaien als de motoren omgekeerd zijn bedraad
+  bool invert = (in1 == LEFT_IN1) ? INVERT_LEFT : INVERT_RIGHT;
+  if (invert) speed = -speed;   // draairichting omdraaien als de motor omgekeerd is bedraad
   speed = constrain(speed, -P.maxSpeed, P.maxSpeed);
   if (speed >= 0) {
     analogWrite(in1, speed);
@@ -415,6 +420,33 @@ void handleStop() {
   server.send(200, "text/plain", "ok");
 }
 
+// Motortest: /motortest?m=L|R|B&d=f|b&s=0..255
+// Draait de gekozen motor(en) 1,5 seconde via dezelfde setMotor-functie als de regeling.
+void handleMotorTest() {
+  if (running) {
+    server.send(409, "text/plain", "Stop de robot eerst voordat je de motoren test.");
+    return;
+  }
+  String m = server.arg("m");
+  String d = server.arg("d");
+  int s = server.hasArg("s") ? constrain(server.arg("s").toInt(), 0, 255) : 150;
+  if (d == "b") s = -s;
+  else if (d != "f") {
+    server.send(400, "text/plain", "Richting moet f (vooruit) of b (achteruit) zijn.");
+    return;
+  }
+  bool left = (m == "L" || m == "B");
+  bool right = (m == "R" || m == "B");
+  if (!left && !right) {
+    server.send(400, "text/plain", "Kies L, R of B.");
+    return;
+  }
+  setMotor(LEFT_IN1, LEFT_IN2, left ? s : 0);
+  setMotor(RIGHT_IN1, RIGHT_IN2, right ? s : 0);
+  motorTestEndMs = millis() + 1500;
+  server.send(200, "text/plain", "Motortest gestart.");
+}
+
 void handleCalib() {
   if (running) {
     server.send(409, "text/plain", "Stop de robot eerst voordat je kalibreert.");
@@ -444,7 +476,8 @@ void runControlCycle() {
   long sumW = 0;   // som van (waarde * gewicht)
   long sumN = 0;   // som van waarden
   int count = 0;   // aantal sensoren boven de drempel
-  for (uint8_t i = 0; i < 8; i++) {
+  // Sensor 1 en 8 (de buitenste) doen niet mee aan de positieberekening: i = 1 t/m 6
+  for (uint8_t i = 1; i < 7; i++) {
     if (norm[i] > P.threshold) {
       sumW += (long)norm[i] * WEIGHT[i];
       sumN += norm[i];
@@ -529,6 +562,7 @@ void setup() {
   server.on("/stop", handleStop);
   server.on("/calib", handleCalib);
   server.on("/reset", handleReset);
+  server.on("/motortest", handleMotorTest);
   server.begin();
 
   lastSeenMs = millis();
@@ -555,6 +589,12 @@ void loop() {
   }
 
   runControlCycle();
+
+  // Motortest na 1,5 seconde weer stoppen (niet als de robot intussen is gestart)
+  if (motorTestEndMs && millis() > motorTestEndMs) {
+    motorTestEndMs = 0;
+    if (!running) stopMotors();
+  }
 
   // Serial-uitvoer staat buiten de regelcyclus, zodat de regeling niet vertraagt
   if (SERIAL_DEBUG) {

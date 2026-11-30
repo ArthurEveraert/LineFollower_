@@ -5,7 +5,7 @@ Een instructable is een stappenplan - zonder verdere uitleg - hoe je vertrekkend
 Gebruik de volgorde hieronder. Elke stap verwijst naar de readme van het onderdeel waar je meer details vindt.
 
 ### stap 1: bestel de componenten
-bestel alle componenten uit de [bill of materials](../bill%20of%20materials/readme.md). De totale kost per robot is ongeveer € 48,15 incl. BTW.
+bestel alle componenten uit de [bill of materials](../bill%20of%20materials/readme.md). De kost van de items met bekende prijs is € 46,90 per robot incl. BTW. De prijzen van de schakelaar, de drukknop, de LED's, de weerstanden en de condensatoren zijn nog niet bekend en komen er nog bij.
 
 ### stap 2: test de motoren en de H-brug
 Voordat je alles samenbouwt, test je de motoren met de proof of concept van de [H-brug](../code/proof%20of%20concepts/hbridge/readme.md). Als beide motoren in beide richtingen draaien, ga je verder.
@@ -44,7 +44,7 @@ Meer details staan in de [finaal readme](../code/finaal/readme.md).
 Plaats de twee 18650-cellen in de houders. Let op de polariteit en gebruik twee gelijke cellen, volledig opgeladen. Zie de [gebruiksaanwijzing](../gebruiksaanwijzing/readme.md).
 
 ### stap 9: kalibreer de sensoren
-1. Maak verbinding met het WiFi-netwerk **LineFollower** (wachtwoord **linefollower**).
+1. Maak verbinding met het WiFi-netwerk **LineFollower** (wachtwoord **lijnvolger-2026**).
 2. Open **http://192.168.4.1**.
 3. Zet de robot boven wit papier en klik op **Stap 1: kalibreer wit**.
 4. Zet de robot boven de zwarte lijn en klik op **Stap 2: kalibreer zwart**.

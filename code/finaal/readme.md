@@ -4,7 +4,7 @@ Het programma van de lijnvolger robot: [line_follower_analoog/line_follower_anal
 
 ## wat het doet
 
-- leest 8 analoge IR-sensoren uit (A0 t/m A7, sensor 1 links, sensor 8 rechts)
+- leest 8 analoge IR-sensoren uit (sensor 1 links op A7, sensor 8 rechts op A0)
 - normaliseert de waarden met een witte en zwarte kalibratie: 0 = wit, 1000 = zwart
 - berekent de positie van de lijn als gewogen gemiddelde van de sensoren boven de drempel
 - stuurt de motoren met PID-regeling in een vaste cyclus van 5 ms
@@ -16,7 +16,7 @@ Het programma van de lijnvolger robot: [line_follower_analoog/line_follower_anal
 
 | functie | pin |
 |---------|-----|
-| sensoren 1 t/m 8 | A0, A1, A2, A3, A4, A5, A6, A7 |
+| sensoren 1 t/m 8 | A7, A6, A5, A4, A3, A2, A1, A0 |
 | IR-LED van de sensorprint | D2 (HIGH = aan) |
 | linker motor IN1 / IN2 | D3 / D5 |
 | rechter motor IN1 / IN2 | D6 / D9 |
@@ -45,7 +45,7 @@ Het programma van de lijnvolger robot: [line_follower_analoog/line_follower_anal
 | `secrets.example.h` | sjabloon voor het wifi-wachtwoord |
 | `secrets.h` | het eigen wifi-wachtwoord. Staat in `.gitignore` en komt niet in de publieke code |
 
-Voor het eerste gebruik: kopieer `secrets.example.h` naar `secrets.h` en vul het wachtwoord in (minimaal 8 tekens). Het wachtwoord van de ontwikkelversie in `secrets.h` is `linefollower`.
+Voor het eerste gebruik: kopieer `secrets.example.h` naar `secrets.h` en vul het wachtwoord in (minimaal 8 tekens). Het wachtwoord staat alleen in je eigen `secrets.h` en wordt niet in de publieke code gezet.
 
 ## uploaden
 

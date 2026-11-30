@@ -18,7 +18,7 @@ De robot maakt zelf een WiFi-netwerk aan. Je hebt geen internet nodig.
 
 1. Schakel de robot in.
 2. Open de WiFi-instellingen op je smartphone of laptop.
-3. Kies het netwerk **LineFollower** en vul het wachtwoord **linefollower** in.
+3. Kies het netwerk **LineFollower** en vul het wachtwoord **lijnvolger-2026** in.
 4. Open de browser en ga naar **http://192.168.4.1**. De bedieningspagina verschijnt.
 
 Zolang je verbonden bent, blijft de pagina de status van de robot elke 300 ms verversen.
