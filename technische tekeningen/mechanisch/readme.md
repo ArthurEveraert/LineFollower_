@@ -1,35 +1,26 @@
 # Mechanische tekeningen
 
-Deze map is nog leeg. Er staan nog geen chassis-, motorhouder- of wieltekeningen in de repo.
+[chassis.scad](chassis.scad) is het parametrische model van het chassis van plan A. Alle maten staan bovenaan het bestand en zijn aan te passen. Open het in OpenSCAD. Met de keuze `part` exporteer je elk onderdeel apart als STL voor het 3D-printen.
 
-## wat het chassis moet dragen
+## gekozen maten
 
-Uit de rest van het project volgen deze eisen:
+De maten zijn door de ontwerper gekozen, niet gemeten op de echte onderdelen. Controleer ze met de motor, de batterijen en de sensoren voordat je print.
 
-| onderdeel | eis | bron |
-|-----------|-----|------|
-| 2× N20-motor (6 V, 500 RPM) | motoren aan het chassis, aandrijving via wielen | [N20-6V datasheet](../../datasheets/N20-6V.pdf), [bill of materials](../../bill%20of%20materials/readme.md) |
-| 2× 18650-batterijhouder (2S) | batterijen vast, makkelijk te vervangen | [bill of materials](../../bill%20of%20materials/readme.md), [gebruiksaanwijzing](../../gebruiksaanwijzing/readme.md) |
-| printplaat met Nano ESP32 en DRV8833 | vaste montage, toegankelijk voor USB en de drukknop | [schema](../elektronisch/readme.md) |
-| 8 IR-lijnsensoren | rij vooraan, dicht boven de vloer, op gelijke afstand van de lijn | [finaal readme](../../code/finaal/readme.md) |
-| drukknop en indicator-LED | bereikbaar en zichtbaar | [gebruiksaanwijzing](../../gebruiksaanwijzing/readme.md) |
+| onderdeel | maat | toelichting |
+|-----------|------|-------------|
+| chassis | 120 × 100 mm, plaat 3 mm | onderkant 5 mm boven de vloer |
+| wielen | Ø 30 mm, breedte 10 mm | as op 15 mm hoogte, buiten het chassis |
+| N20-motoren | houder 16 × 26 × 16 mm | motorhart op 35 mm van het midden, achteraan |
+| 18650-cellen | 2 buizen, 65 mm lang | naast elkaar, 22,5 mm hart-op-hart |
+| printplaat | 45 × 65 mm | op 4 pilaartjes van 6 mm, 8 mm boven het chassis |
+| sensorbalk | 90 × 12 mm, 8 gaten op 10 mm | vooraan, ongeveer 2 mm boven de vloer |
+| achterpaneel | 25 mm hoog | knop midden, 23 mm boven de vloer, LED 20 mm naast de knop |
+| glijvoet | 10 × 20 mm | achteraan, zodat de robot niet kantelt |
 
-## nog in te vullen
+De wieldiameter (30 mm) en de motormaten (12,5 mm diameter, 25 mm lang) zijn algemene N20-maten. De N20-datasheet in de repo bevat de tekening, maar die is niet als tekst leesbaar. Meet je eigen motor na voordat je print.
 
-Deze maten staan nergens in de repo. Zonder die maten kan ik geen tekening maken:
+## nog niet getest
 
-- breedte en lengte van het chassis
-- wieldiameter en de breedte tussen de wielen
-- hoogte van de sensorrij boven de vloer
-- afmetingen van de printplaat en de batterijhouders
-- of het chassis moet passen binnen een bepaald parcours (bijvoorbeeld de breedte van de lijn en het parcours)
-
-## mogelijke bestanden
-
-Zodra de maten er zijn, kan deze map bevatten:
-
-- een OpenSCAD-bestand (`.scad`) voor het chassis, zodat het parametrisch aan te passen is
-- een STL-export van de onderdelen voor 3D-printen
-- een tekening van de sensorrij en de montage
-
-Op de pc staan STL-downloads van een N20-motorhouder en een N20-wiel. Die zijn niet van jou, dus ik heb ze niet in de repo gezet. Als je ze wilt gebruiken, controleer dan eerst de licentie.
+- Het model is niet gerenderd in OpenSCAD. Controleer het eerst in OpenSCAD voordat je print.
+- De sensorbalk hoogte hangt af van de sensormodule. Pas `sensor_bar_z` aan als de module hoger of lager zit.
+- De printplaat is ontworpen op basis van de maten in het schema. Controleer de gatenafstand op de echte printplaat en pas `pcb_w`, `pcb_l` en de pilaartjes aan.

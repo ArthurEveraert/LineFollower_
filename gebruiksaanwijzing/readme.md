@@ -35,7 +35,7 @@ Een drukknop op de robot start en stopt de robot. Druk één keer om te starten 
 De drukknop is aangesloten op pin **D4** van de Arduino Nano ESP32.
 De indicator-LED (pin **D10**) brandt zolang de robot rijdt.
 
-Fysieke locatie van de knop op de robot: nog in te vullen.
+De knop zit op het achterpaneel van de robot, midden, ongeveer 23 mm boven de vloer. Druk erop vanaf de achterkant. De LED "rijdt" zit 20 mm naast de knop.
 
 ### kalibratie
 De 8 IR-sensoren moeten gekalibreerd worden voor de ondergrond en de verlichting. Doe dit telkens op een nieuw parcours of bij andere lichtomstandigheden. De robot moet stilstaan tijdens het kalibreren.
